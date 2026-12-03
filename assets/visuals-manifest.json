@@ -1,0 +1,62 @@
+{
+  "provider": "Microsoft Foundry",
+  "model": "MAI-Image-2.7",
+  "modelVersion": "2026-11-02",
+  "status": "generated-and-approved-for-website",
+  "approvalRequired": "Initial generation is complete. Additional generations require remaining budget or new approval.",
+  "visualFamily": {
+    "palette": ["#f4f1e9", "#19374e", "#285878", "#7856c8", "#b58739", "#dfe6e7"],
+    "materials": ["matte ceramic", "etched paper", "pale wood"],
+    "lighting": "soft natural side light",
+    "camera": "editorial three-quarter view",
+    "avoid": [
+      "logos",
+      "brand marks",
+      "readable embedded words",
+      "fake user interfaces",
+      "robots",
+      "glowing brains",
+      "real people",
+      "neon lighting",
+      "photorealistic Microsoft product screenshots"
+    ]
+  },
+  "assets": [
+    {
+      "id": "hero-evidence-observatory",
+      "status": "generated",
+      "filename": "hero-evidence-observatory.webp",
+      "originalPath": "generated/hero-evidence-observatory.png",
+      "placement": "Home hero",
+      "dimensions": "1536x1024",
+      "purpose": "Show that a controlled stream of changing public evidence can become one focused, reviewable grounding workspace.",
+      "prompt": "Original warm editorial still-life illustration of a quiet evidence observatory: several matte ceramic tiles representing web pages, news, places, images and weather approach a central pale-wood research table through one precise bounded path. The right side resolves into a neat stack of cited evidence cards, while the left half remains calm and spacious for an HTML headline placed beside the image. Ivory, navy, restrained ochre, muted blue-grey and a tiny amount of purple. Three-quarter camera angle, soft natural side lighting, tactile materials, premium educational publication style. Wide 3:2 composition with generous safe crop margins. No words, logos, people, robots, screens, browser UI, glowing effects or transparent glass.",
+      "negativePrompt": "words, typography, logos, brand marks, fake UI, robots, glowing brains, people, neon, clutter, stock photography, misleading machinery",
+      "alt": "A controlled evidence workspace gathers several kinds of public information into one reviewable set of cited material."
+    },
+    {
+      "id": "scope-gate",
+      "status": "generated",
+      "filename": "scope-gate.webp",
+      "originalPath": "generated/scope-gate.png",
+      "placement": "Source controls section",
+      "dimensions": "1536x1024",
+      "purpose": "Make the difference between approved and excluded public sources understandable before a model sees the evidence.",
+      "prompt": "Original editorial still-life of a source-policy gate on a warm ivory workbench. A measured line of small evidence cards passes through a narrow matte navy gate toward a tidy review tray; other cards remain clearly outside a bounded exclusion area. Subtle ochre and blue-grey accents, pale wood and matte ceramic materials, soft natural side lighting, three-quarter view, calm enterprise-education aesthetic. Composition leaves negative space above for an HTML heading. No words, logos, people, screens, robots, browser chrome, glowing effects or cyberpunk styling.",
+      "negativePrompt": "words, labels, logos, people, browser windows, fake controls, cyberpunk, neon, confusion, busy details",
+      "alt": "Approved evidence passes through a visible source-policy gate while excluded evidence remains outside the review path."
+    },
+    {
+      "id": "multi-pass-research",
+      "status": "generated",
+      "filename": "multi-pass-research.webp",
+      "originalPath": "generated/multi-pass-research.png",
+      "placement": "Auto Advanced learning section",
+      "dimensions": "1536x1024",
+      "purpose": "Explain that a difficult question may require a bounded sequence of research passes before the evidence is ready.",
+      "prompt": "Original warm editorial still-life showing one customer question as a small navy object that follows a looping pale-wood research path through three distinct evidence stations, then ends at a composed stack of source cards. Use three controlled passes, not a chaotic orbit. Matte ceramic materials, ivory background, restrained navy, ochre and muted purple accents, soft natural side lighting, three-quarter view, generous negative space, premium strategy-publication feel. Keep the geometry easy to understand in a three-second glance. No words, logos, people, robots, screens, UI, glowing effects or random network lines.",
+      "negativePrompt": "words, logos, people, robots, UI, chaotic web, random connections, excessive detail, neon, glowing brain",
+      "alt": "A single question moves through a few controlled evidence passes before reaching a structured, cited outcome."
+    }
+  ]
+}

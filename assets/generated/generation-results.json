@@ -1,0 +1,32 @@
+[
+  {
+    "id": "hero-evidence-observatory",
+    "path": "assets/generated/hero-evidence-observatory.png",
+    "model": "MAI-Image-2.7",
+    "modelVersion": "2026-11-02",
+    "deployment": "mai-image-27",
+    "generatedAtUtc": "2026-12-03T16:34:10.6930273Z",
+    "prompt": "Original warm editorial still-life illustration of a quiet evidence observatory: several matte ceramic tiles representing web pages, news, places, images and weather approach a central pale-wood research table through one precise bounded path. The right side resolves into a neat stack of cited evidence cards, while the left half remains calm and spacious for an HTML headline placed beside the image. Ivory, navy, restrained ochre, muted blue-grey and a tiny amount of purple. Three-quarter camera angle, soft natural side lighting, tactile materials, premium educational publication style. Wide 3:2 composition with generous safe crop margins. No words, logos, people, robots, screens, browser UI, glowing effects or transparent glass.",
+    "alt": "A controlled evidence workspace gathers several kinds of public information into one reviewable set of cited material."
+  },
+  {
+    "id": "scope-gate",
+    "path": "assets/generated/scope-gate.png",
+    "model": "MAI-Image-2.7",
+    "modelVersion": "2026-11-02",
+    "deployment": "mai-image-27",
+    "generatedAtUtc": "2026-12-03T16:34:53.6549916Z",
+    "prompt": "Original editorial still-life of a source-policy gate on a warm ivory workbench. A measured line of small evidence cards passes through a narrow matte navy gate toward a tidy review tray; other cards remain clearly outside a bounded exclusion area. Subtle ochre and blue-grey accents, pale wood and matte ceramic materials, soft natural side lighting, three-quarter view, calm enterprise-education aesthetic. Composition leaves negative space above for an HTML heading. No words, logos, people, screens, robots, browser chrome, glowing effects or cyberpunk styling.",
+    "alt": "Approved evidence passes through a visible source-policy gate while excluded evidence remains outside the review path."
+  },
+  {
+    "id": "multi-pass-research",
+    "path": "assets/generated/multi-pass-research.png",
+    "model": "MAI-Image-2.7",
+    "modelVersion": "2026-11-02",
+    "deployment": "mai-image-27",
+    "generatedAtUtc": "2026-12-03T16:35:31.0011166Z",
+    "prompt": "Original warm editorial still-life showing one customer question as a small navy object that follows a looping pale-wood research path through three distinct evidence stations, then ends at a composed stack of source cards. Use three controlled passes, not a chaotic orbit. Matte ceramic materials, ivory background, restrained navy, ochre and muted purple accents, soft natural side lighting, three-quarter view, generous negative space, premium strategy-publication feel. Keep the geometry easy to understand in a three-second glance. No words, logos, people, robots, screens, UI, glowing effects or random network lines.",
+    "alt": "A single question moves through a few controlled evidence passes before reaching a structured, cited outcome."
+  }
+]

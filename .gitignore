@@ -1,0 +1,6 @@
+.azure/
+infra/
+scripts/
+*.png
+.playwright-mcp/
+

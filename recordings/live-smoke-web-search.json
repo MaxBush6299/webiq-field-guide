@@ -1,0 +1,83 @@
+{
+  "id": "fresh-grounding-live-smoke",
+  "mode": "recorded",
+  "title": "Fresh grounded answer — live smoke test",
+  "summary": "A real Web IQ Web Search request retrieved citation-ready Microsoft Learn evidence in the authenticated Developer Portal.",
+  "question": "What is Microsoft Web IQ and which APIs and integration paths are available?",
+  "provenance": "Recorded in the Microsoft Web IQ Developer Portal on 2026-12-03 using the active MS Web IQ MCP company-wide evaluation profile. Authentication material is intentionally omitted.",
+  "recording": {
+    "runLabel": "Developer Portal live smoke",
+    "integration": "Web Search / Developer Portal",
+    "capturedAt": "2026-12-03"
+  },
+  "request": [
+    "Vertical: Web",
+    "Public query only; no customer, tenant, or private company data.",
+    "Default portal API key selected; the key is not recorded here."
+  ],
+  "events": [
+    {
+      "id": "smoke-request",
+      "nodeId": "request",
+      "kind": "request",
+      "label": "Submit the public Web IQ query",
+      "description": "The authenticated portal sends a public Web Search request.",
+      "input": "What is Microsoft Web IQ and which APIs and integration paths are available?",
+      "output": "A live Web IQ Web Search request.",
+      "playbackMs": 1200,
+      "recordedAtMs": 0
+    },
+    {
+      "id": "smoke-policy",
+      "nodeId": "policy",
+      "kind": "policy",
+      "label": "Apply the portal request settings",
+      "description": "The portal uses the active profile, default key, Web vertical, English, US, strict safe search, and the displayed request defaults.",
+      "input": "Authenticated portal profile and a public query.",
+      "output": "A bounded Web Search request.",
+      "edgeId": "request-policy",
+      "playbackMs": 1200,
+      "recordedAtMs": 100
+    },
+    {
+      "id": "smoke-retrieval",
+      "nodeId": "web-iq",
+      "kind": "tool",
+      "label": "Retrieve live public evidence",
+      "description": "Web IQ returned citation-ready results for the public query.",
+      "input": "Web Search request to api.microsoft.ai/v3/search/web.",
+      "output": "HTTP 200 with webResults; the first returned source was Microsoft Learn's Web IQ overview.",
+      "edgeId": "policy-web-iq",
+      "playbackMs": 1200,
+      "recordedAtMs": 500,
+      "transcript": "HTTP 200\n\nFirst result: Microsoft Web IQ overview | Microsoft Learn\nURL: https://learn.microsoft.com/en-us/web-iq/overview"
+    },
+    {
+      "id": "smoke-evidence",
+      "nodeId": "evidence",
+      "kind": "review",
+      "label": "Inspect the returned evidence",
+      "description": "The returned passage says Web IQ is an AI-native web search and grounding API suite and returns ranked, citation-ready context for an LLM.",
+      "input": "Sanitized Web IQ result title, URL, and supporting passage.",
+      "output": "Public evidence suitable for a cited teaching answer.",
+      "edgeId": "web-iq-evidence",
+      "playbackMs": 1200,
+      "recordedAtMs": 600
+    },
+    {
+      "id": "smoke-final",
+      "nodeId": "model",
+      "kind": "final",
+      "label": "Verify the live grounding path",
+      "description": "The smoke test confirms retrieval and citation provenance. No final model response or external action was generated in this step.",
+      "input": "The live Web IQ response.",
+      "output": "A verified live evidence retrieval path.",
+      "edgeId": "evidence-model",
+      "playbackMs": 1200,
+      "recordedAtMs": 650,
+      "status": "Live retrieval verified",
+      "recommendation": "Use the Developer Portal or an approved application identity to capture real Web IQ evidence, then keep model generation and review as separate steps.",
+      "nextAction": "Connect the mb-webiq-demo profile if a resource-specific recording is required, or continue with the active trial profile for public-safe recordings."
+    }
+  ]
+}

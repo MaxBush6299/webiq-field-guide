@@ -1,0 +1,167 @@
+{
+  "results": [
+    {
+      "evidence": {
+        "type": "text",
+        "content": "Today we're announcing that Web IQ is available to all Azure customers with new, lower pricing. And at Microsoft Ignite, we're making it even more capable, with Web IQ Auto and Auto Advanced, new Weather, Places and Commerce (private preview) sources, and new support for health scenarios. ... Web IQ Auto is the new, default way to use Web IQ. Auto handles multi-step retrieval in one call, orchestrating web, image, video, news, weather and places sources. It returns focused, ready-to-use evidence instead of whole pages, reducing the retrieval work and irrelevant context sent to the model. This helps developers use tokens more efficiently while delivering the critical evidence that agents need.\n\nAuto Advanced improves retrieval for more complex questions and workflows. When an initial result is not sufficient, Auto Advanced can evaluate the response, refine the query, and retrieve additional information. "
+      },
+      "citations": [
+        {
+          "contentSource": "web",
+          "source": "Bing Blogs",
+          "title": "Web IQ is now broadly available: Build better agents that keep up...",
+          "url": "https://blogs.bing.com/webiq/2026/11/web-iq-is-now-broadly-available-build-better-agents-that-keep-up-with-the-world/",
+          "lastUpdatedAt": "2026-11-17T18:03:18.0000000",
+          "crawledAt": "2026-11-26T22:44:00.0000000Z"
+        }
+      ]
+    },
+    {
+      "evidence": {
+        "type": "text",
+        "content": "Web IQ is now available to all Azure customers with new, lower pricing, and we're making it more capable with Auto, Auto Advanced, new Weather, Places and Commerce data, and support for health scenarios. ... - **Auto is the new default way to call Web IQ**. One request understands the agent's intent, fans out across Web, News, Images, Videos, Local and Weather, and returns only cited passages. For harder questions, **Auto Advanced** does iterative retrieval passes.\n ... With Web IQ Auto, a single call with a complete natural language question can convey your agent's intent. For example, ask \"What is the latest price of crude and what is driving it?\", and Auto selects the right underlying sources for the query and returns an array of evidence objects (text, image, video, weather or time zone) with the citations that support it. ... Web IQ Weather brings Microsoft's award-winning weather intelligence into the same Web IQ Auto API we introduced earlier, with structured data for current conditions, daily forecasts for the next seven days, hourly forecasts for the next 24 hours, and government safety warnings that help agents account for potential disruptions. ... The fastest way to build Web IQ powered agents is using the Foundry Responses API, where Web IQ now powers the web search tool, replacing Grounding with Bing with broader integration across Foundry experiences rolling out in 2027.\n\nIn addition to the REST API, Web IQ also supports MCP integration, so you can configure it as a custom MCP tool in Foundry, or to any MCP client that supports remote HTTP servers, such as VS Code or GitHub Copilot CLI."
+      },
+      "citations": [
+        {
+          "contentSource": "web",
+          "source": "Microsoft Community",
+          "title": "What's new with Web IQ: Ignite 2026 edition | Microsoft Community Hub",
+          "url": "https://techcommunity.microsoft.com/blog/azuredevcommunityblog/whats-new-with-web-iq-ignite-2026-edition/4574183",
+          "lastUpdatedAt": "2026-11-17T01:00:00.0000000",
+          "crawledAt": "2026-12-03T19:03:00.0000000Z"
+        }
+      ]
+    },
+    {
+      "evidence": {
+        "type": "text",
+        "content": "In this quickstart, you call the Responses API on a Foundry project endpoint from your own code to build an ephemeral agent — an agent whose definition (instructions, tools, model) lives in your application code instead of as a persisted resource in Foundry Agent Service. Each call constructs the agent in your process and invokes the Responses API for model inference and tool orchestration. ... The ephemeral pattern and hosted agents are additive, not alternatives. The same Agent Framework agent code can also be packaged as a hosted agent and exposed through the Foundry Agents API — useful when you want a Foundry-managed endpoint that other apps, services, or agents can call.  ... The web search tool executes server-side through the Foundry project Responses API. "
+      },
+      "citations": [
+        {
+          "contentSource": "web",
+          "source": "Microsoft Learn",
+          "title": "Quickstart: Build agents using the Responses API - Microsoft Foundry | Microsoft Learn",
+          "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/responses-api",
+          "lastUpdatedAt": "2026-11-06T00:00:00.0000000",
+          "crawledAt": "2026-11-29T02:03:00.0000000Z"
+        }
+      ]
+    },
+    {
+      "evidence": {
+        "type": "text",
+        "content": "- **Web IQ-powered Web Search (GA for prompt agents):** ground answers in current web information with citations. The Web IQ update for Toolboxes is coming soon.\n ... We introduced Microsoft IQ to make business context reusable across agents instead of rebuilding it for every application. It brings together Work IQ’s collaboration context, Fabric IQ’s business data, Foundry IQ’s organizational knowledge, and Web IQ’s current web information, with 350+ connectors and access from Foundry through MCP.\n\nWeb IQ is now open to every Azure customer with no waitlist, starting at $1 per 1,000 calls. New Auto handles multi-source retrieval in one call, including new Places and Weather sources. Auto Advanced can refine queries and retrieve again for harder questions, rather than making your agent manage that loop."
+      },
+      "citations": [
+        {
+          "contentSource": "web",
+          "source": "Microsoft Developer Blogs",
+          "title": "What's new in Microsoft Foundry | Ignite 2026 | Microsoft Foundry Blog",
+          "url": "https://devblogs.microsoft.com/foundry/whats-new-in-microsoft-foundry-ignite-2026/",
+          "lastUpdatedAt": "2026-11-24T16:00:51.0000000Z",
+          "crawledAt": "2026-12-03T18:57:00.0000000Z"
+        }
+      ]
+    },
+    {
+      "evidence": {
+        "type": "text",
+        "content": "Auto returns evidence with supporting citations, not necessarily a finished answer; your agent uses that evidence to compose its response. ... Auto and Auto Advanced are generally available to every Web IQ AppID from November 17, 2026.  ... | **Auto Advanced** (mode: advanced) | Comprehensiveness is the priority. Evaluate it for research that needs evidence from several documents or requires finding one fact before looking up another.  ... | responseFilter | Auto | Omit it to allow all supported types of results. \\[\"web\", \"news\"\\] allows only web and news, but neither is guaranteed to appear. Use it to restrict result types, not to choose a separate endpoint for each question.  ... Choose a Microsoft Web IQ search API and Auto mode, write clear queries for your AI agent or application, and learn when to keep questions together or split searches."
+      },
+      "citations": [
+        {
+          "contentSource": "web",
+          "source": "Microsoft Learn",
+          "title": "Query best practices for Microsoft Web IQ | Microsoft Learn",
+          "url": "https://learn.microsoft.com/en-us/web-iq/guides/best-practices",
+          "lastUpdatedAt": "2026-11-23T20:19:00.0000000Z",
+          "crawledAt": "2026-11-26T08:45:00.0000000Z"
+        }
+      ]
+    },
+    {
+      "evidence": {
+        "type": "text",
+        "content": "Your applications talk to agents through the Responses API. It follows the shape of the OpenAI Responses and Conversations APIs, so you can use the OpenAI Python library and familiar request formats. The Local chat UI uses the same API. ... - A Microsoft Entra ID caller with **Cognitive Services OpenAI User** at the extension resource scope. Also assign **Reader** if the caller lists agents. In disconnected deployments, use **Contributor**. Responses and Conversations have no app-role fallback; EdgeRAGEndUser and EdgeRAGDeveloper alone don't allow these calls. See Assign Azure roles. Kubernetes applications can use a ServiceAccount token instead.  ... The service adds the question and the answer to the conversation. Before it answers, the agent reads the most recent 100 items of the conversation."
+      },
+      "citations": [
+        {
+          "contentSource": "web",
+          "source": "Microsoft Learn",
+          "title": "Run Agents with the Responses API - Agents and Tools with Foundry Local - Azure Arc | Microsoft Learn",
+          "url": "https://learn.microsoft.com/en-us/azure/azure-arc/agents-tools-foundry-local/run-agents-responses-api",
+          "lastUpdatedAt": "2026-12-03T00:00:00.0000000",
+          "crawledAt": "2026-12-03T18:30:00.0000000Z"
+        }
+      ]
+    },
+    {
+      "evidence": {
+        "type": "text",
+        "content": "Web IQ gives AI agents and applications access to fresh, relevant information from the web, helping them deliver more informed, source-grounded responses. ... | **Explore Web IQ** | Discover Web IQ capabilities, use cases, and how it helps agents reason over current web information. | **Web IQ documentation** | Get started with technical documentation, quickstarts, and integration guidance on Microsoft Learn. | Explore documentation |\n| **Web IQ training** | Learn how to integrate web-based knowledge into your AI agents with a Microsoft Learn training module. \n\nExplore the documentation, training, and code samples to start bringing current web knowledge into your AI agents and applications. ... Find Microsoft Web IQ documentation, training, code samples, and contact options from Microsoft Ignite 2026 in one place."
+      },
+      "citations": [
+        {
+          "contentSource": "web",
+          "source": "Microsoft Learn",
+          "title": "Web IQ resources for Microsoft Ignite 2026 | Microsoft Learn",
+          "url": "https://learn.microsoft.com/en-us/web-iq/resources/ignite-2026",
+          "lastUpdatedAt": "2026-11-13T21:08:00.0000000Z",
+          "crawledAt": "2026-11-20T16:10:00.0000000Z"
+        }
+      ]
+    },
+    {
+      "evidence": {
+        "type": "text",
+        "content": "Today, Microsoft is launching Web IQ: a suite of AI-native grounding APIs built for the agentic era, connecting AI systems and agents to fresh, real-world intelligence from across the web - including web pages, news, images, and videos.\n ... Queries are interpreted, retrieval is fanned out, results are merged, filtered, and transformed into evidence. Modalities are combined, trade-offs are enforced, and the system adapts to the structure of the request. What makes this layer different from traditional systems is that it’s just not an outer API layer. It is part of the execution loop of an AI agent. Latency here is not just user-visible but structurally significant: determining whether a system can afford to take multiple reasoning steps or must compress everything into a single attempt. "
+      },
+      "citations": [
+        {
+          "contentSource": "web",
+          "source": "Bing Blogs",
+          "title": "Announcing Microsoft Web IQ | Web IQ Blog",
+          "url": "https://blogs.bing.com/webiq/2026/6/announcing-microsoft-web-iq/",
+          "lastUpdatedAt": "2026-06-02T16:59:46.0000000",
+          "crawledAt": "2026-12-02T14:01:00.0000000Z"
+        }
+      ]
+    },
+    {
+      "evidence": {
+        "type": "text",
+        "content": "Microsoft has made Web IQ, its search engine for AI agents, available to all Azure customers. Jordi Ribas, who leads Microsoft's search and AI work, announced it at Ignite and described the split simply: Bing is the search engine for people, and Web IQ is the one for agents. He says it already supplies web results to ChatGPT, Copilot and Mistral, among other companies.\n\nAt Microsoft Ignite, we’re announcing that Web IQ is now broadly available to all Azure customers. We’re also introducing new features and enhancements to help developers build more capable, enterprise-ready AI agents:\n• Web IQ Auto and Auto Advanced leverage query fan outs and intelligent orchestration to help agents tackle complex questions and retrieve the evidence they need more efficiently.\n ... Web IQ Auto, now the default mode, can run several searches in one request across web, news, images, video, weather and places, and return only the evidence an agent needs. Auto Advanced goes a step further. If the first results don't answer the question, it rewrites the query and searches again. Microsoft's example is a field-service agent that checks the forecast at each job site, a supplier's hours and news about a product recall in a single call. ... Microsoft made Web IQ, its search engine for AI agents, available to all Azure customers and added Auto mode, Scopes and new weather and places data."
+      },
+      "citations": [
+        {
+          "contentSource": "web",
+          "title": "Microsoft opens Web IQ, its search engine for AI agents, to all Azure customers",
+          "url": "https://www.techcityauthority.com/2026/11/microsoft-web-iq-azure.html",
+          "lastUpdatedAt": "2026-11-18T04:19:00.0000000Z",
+          "crawledAt": "2026-12-03T17:11:00.0000000Z"
+        }
+      ]
+    },
+    {
+      "evidence": {
+        "type": "text",
+        "content": "Custom agents and apps can use this same intelligence via the Work IQ APIs. Because every experience draws on the same Work IQ, including memory that carries across sessions, Copilot and custom agents don’t start over when you switch tasks.  ... Work IQ APIs offer controlled access through one governed path to Microsoft 365 and business applications data. Admins set a tenant-wide upper limit on agent actions in the admin center for example allowing agents to read, create and update content but not delete it. Each agent's policy can narrow that ceiling but never exceed it. For agents registered in Agent 365, the maker proposes a policy, the admin approves or denies it, and Work IQ checks it on every call using the agent's own identity. A sales agent reaches sales data and nothing in HR. Within business applications, all the security, permissions, and business skills set up in CRM and ERP are honored by Work IQ, with no leakage of data. ... Work IQ is generally available in Foundry and in Copilot Studio. Work IQ is available over MCP, REST and A2A (agent-to-agent) protocols, wherever your developers build."
+      },
+      "citations": [
+        {
+          "contentSource": "web",
+          "source": "Microsoft Community",
+          "title": "What's new in Work IQ at Ignite 2026: agents that get work done | Microsoft Community Hub",
+          "url": "https://techcommunity.microsoft.com/blog/microsoft_365blog/whats-new-in-work-iq-at-ignite-2026-agents-that-get-work-done/4572219",
+          "lastUpdatedAt": "2026-11-17T18:05:09.0000000",
+          "crawledAt": "2026-12-03T17:09:00.0000000Z"
+        }
+      ]
+    }
+  ],
+  "querySignals": {
+    "freshness": false
+  },
+  "traceId": "6b11beb7a9fe4767bd835ef79a8f203f"
+}

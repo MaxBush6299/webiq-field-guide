@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="title desc">
+  <title id="title">Web IQ evidence, model reasoning, and application authority</title>
+  <desc id="desc">Public evidence tiles pass through a named source-control gate to a Web IQ retrieval surface, then into a separate model and stop at an application authority gate.</desc>
+  <rect width="800" height="500" rx="14" fill="#ece6da"/>
+  <path d="M68 108H730" stroke="#d4cbb9" stroke-width="1"/>
+  <path d="M68 392H730" stroke="#d4cbb9" stroke-width="1"/>
+  <g fill="none" stroke="#c9c1b2" stroke-width="28" stroke-linecap="round">
+    <path d="M100 250H248"/>
+    <path d="M344 250H454"/>
+    <path d="M532 250H638"/>
+  </g>
+  <g fill="#fffaf1" stroke="#b8ab96" stroke-width="2">
+    <rect x="92" y="176" width="58" height="58" rx="9" transform="rotate(-9 121 205)"/>
+    <rect x="130" y="252" width="58" height="58" rx="9" transform="rotate(7 159 281)"/>
+    <rect x="182" y="198" width="58" height="58" rx="9" transform="rotate(-4 211 227)"/>
+  </g>
+  <g fill="#b58739">
+    <rect x="260" y="192" width="13" height="116" rx="5"/>
+    <circle cx="266.5" cy="179" r="9"/>
+  </g>
+  <g>
+    <rect x="292" y="184" width="148" height="132" rx="22" fill="#285878"/>
+    <path d="M326 226h80M326 252h58M326 278h72" stroke="#fffaf1" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="405" cy="207" r="8" fill="#b58739"/>
+  </g>
+  <g>
+    <rect x="478" y="190" width="130" height="120" rx="62" fill="#8aa7a4"/>
+    <circle cx="517" cy="250" r="12" fill="#fffaf1"/>
+    <circle cx="543" cy="222" r="12" fill="#fffaf1"/>
+    <circle cx="569" cy="250" r="12" fill="#fffaf1"/>
+    <path d="M517 250L543 222L569 250L543 278Z" fill="none" stroke="#fffaf1" stroke-width="5"/>
+  </g>
+  <g fill="#fffaf1" stroke="#19374e" stroke-width="3">
+    <rect x="654" y="176" width="54" height="148" rx="8"/>
+  </g>
+  <circle cx="681" cy="250" r="10" fill="#b58739"/>
+  <path d="M681 165V149M681 335V351" stroke="#19374e" stroke-width="7" stroke-linecap="round"/>
+  <g fill="#19374e" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">
+    <text x="166" y="352">PUBLIC EVIDENCE</text>
+    <text x="366" y="352">WEB IQ</text>
+    <text x="543" y="352">CHOSEN MODEL</text>
+    <text x="681" y="352">AUTHORITY</text>
+  </g>
+</svg>
