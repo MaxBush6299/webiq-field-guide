@@ -61,12 +61,35 @@ export function validate(topology, scenarios) {
           topology.edges.find(edge => edge.id === event.edgeId).to === event.nodeId,
         `${event.id} has invalid arrival edge`);
       }
+      if (event.viaNodes !== undefined || event.viaEdgeIds !== undefined) {
+        requireValue(Array.isArray(event.viaNodes) && Array.isArray(event.viaEdgeIds) &&
+          event.viaNodes.length > 0 && event.viaNodes.length === event.viaEdgeIds.length &&
+          event.edgeId !== undefined,
+        `${event.id} has an invalid grouped path`);
+        let from = scenario.events[i - 1]?.nodeId
+          ?? topology.edges.find(edge => edge.id === event.viaEdgeIds[0])?.from;
+        for (let pathIndex = 0; pathIndex < event.viaNodes.length; pathIndex++) {
+          const pathEdge = topology.edges.find(edge => edge.id === event.viaEdgeIds[pathIndex]);
+          requireValue(pathEdge && pathEdge.from === from &&
+            pathEdge.to === event.viaNodes[pathIndex] &&
+            nodes.has(event.viaNodes[pathIndex]),
+          `${event.id} has an invalid grouped path`);
+          from = pathEdge.to;
+        }
+        const arrival = topology.edges.find(edge => edge.id === event.edgeId);
+        requireValue(arrival?.from === from && arrival.to === event.nodeId,
+          `${event.id} has an invalid grouped path`);
+      }
       if (event.recordedAtMs !== undefined) {
         requireValue(scenario.mode === "recorded" && Number.isFinite(event.recordedAtMs) &&
           event.recordedAtMs >= timestamp, `${event.id} has invalid recorded timestamp`);
         timestamp = event.recordedAtMs;
       }
       requireValue(!skipped.has(event.nodeId), `${event.id} executes a skipped node`);
+      for (const id of event.viaNodes ?? []) {
+        requireValue(!skipped.has(id), `${event.id} executes a skipped node`);
+        visited.add(id);
+      }
       visited.add(event.nodeId);
       if (event.skippedNodeIds !== undefined) {
         requireValue(Array.isArray(event.skippedNodeIds), `${event.id} has invalid skip list`);
@@ -107,8 +130,8 @@ export function stateAt(scenario, index) {
   const event = scenario.events[index];
   return {
     event, index, count: scenario.events.length,
-    visitedNodes: new Set(reached.map(e => e.nodeId)),
-    visitedEdges: new Set(reached.flatMap(e => e.edgeId ? [e.edgeId] : [])),
+    visitedNodes: new Set(reached.flatMap(e => [...(e.viaNodes ?? []), e.nodeId])),
+    visitedEdges: new Set(reached.flatMap(e => [...(e.viaEdgeIds ?? []), ...(e.edgeId ? [e.edgeId] : [])])),
     skippedNodes: new Set(reached.flatMap(e => e.skippedNodeIds ?? [])),
     final: event.kind === "final",
     transcript: reached.map(e => e.transcript ?? `${e.label}\n${e.output}`).join("\n\n")

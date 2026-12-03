@@ -15,6 +15,26 @@ test("all bundled scenarios satisfy the contract", () => {
   assert.equal(validate(topology, scenarios), true);
 });
 
+test("scenario walkthroughs use a request and response stage", () => {
+  for (const scenario of scenarios) {
+    assert.equal(scenario.events.length, 2, `${scenario.id} should have two stages`);
+    if (scenario.mode === "recorded") {
+      assert.equal(scenario.events[0].requestBody?.trim().startsWith("{"), true);
+    }
+    assert.equal(scenario.events.at(-1).kind, "final");
+  }
+});
+
+test("grouped response paths trace the complete topology", () => {
+  const autoResponse = stateAt(scenarios[0], 1);
+  assert.deepEqual([...autoResponse.visitedNodes], ["request", "policy", "web-iq", "evidence", "response"]);
+  assert.deepEqual([...autoResponse.visitedEdges],
+    ["request-policy", "policy-web-iq", "web-iq-evidence", "evidence-response"]);
+  assert.throws(mutate((diagram, cases) => {
+    cases[0].events[1].viaEdgeIds[2] = "evidence-model";
+  }), /grouped path/);
+});
+
 test("IDs must be unique", () => {
   assert.throws(mutate((diagram) => {
     diagram.nodes[1].id = diagram.nodes[0].id;
@@ -32,7 +52,7 @@ test("events cannot reference unknown nodes or edges", () => {
 
 test("arrival edges must target the active node", () => {
   assert.throws(mutate((diagram, cases) => {
-    cases[0].events[1].edgeId = "model-response";
+    cases[0].events[1].edgeId = "policy-web-iq";
   }), /arrival edge/);
 });
 
@@ -80,12 +100,10 @@ test("recorded mode requires public provenance", () => {
 
 test("recorded retrieval events include a full response body", () => {
   for (const scenario of scenarios.filter(item => item.mode === "recorded")) {
-    const retrieval = scenario.events.find(event =>
-      event.nodeId === "web-iq" && event.kind === "tool");
-    assert.ok(retrieval, `${scenario.id} needs a retrieval event`);
-    assert.ok(retrieval.transcript?.trim().startsWith("{"),
+    const response = scenario.events.at(-1);
+    assert.ok(response.transcript?.trim().startsWith("{"),
       `${scenario.id} response must be the raw JSON body`);
-    assert.ok(retrieval.transcript.length > 1000,
+    assert.ok(response.transcript.length > 1000,
       `${scenario.id} must not use a summary transcript`);
   }
 });
@@ -123,25 +141,26 @@ test("future final status and transcript stay hidden", () => {
 
 test("intermediate events cannot carry final outcomes", () => {
   assert.throws(mutate((diagram, cases) => {
-    cases[0].events[1].status = "Done";
+    cases[0].events[0].status = "Done";
   }), /leaks/);
 });
 
 test("skipped nodes stay skipped and cannot execute", () => {
-  const failedScope = stateAt(scenarios[2], 2);
-  assert.deepEqual([...failedScope.skippedNodes], ["evidence", "model"]);
+  const failedScope = stateAt(scenarios[2], 1);
+  assert.deepEqual([...failedScope.skippedNodes], ["model", "evidence"]);
   assert.throws(mutate((diagram, cases) => {
-    cases[2].events[3].nodeId = "evidence";
-    cases[2].events[3].edgeId = "web-iq-evidence";
-  }), /skipped node/);
+    cases[2].events[1].viaNodes = ["policy", "web-iq", "evidence"];
+    cases[2].events[1].viaEdgeIds = ["request-policy", "policy-web-iq", "web-iq-evidence"];
+    cases[2].events[1].edgeId = "evidence-response";
+  }), /skipped node|skip list|invalid or visited/);
 });
 
 test("scenario changes do not mutate the master diagram", () => {
   const before = JSON.stringify(topology);
-  stateAt(scenarios[0], 4);
+  stateAt(scenarios[0], 1);
   const switched = stateAt(scenarios[2], 0);
   assert.deepEqual([...switched.visitedNodes], ["request"]);
-  assert.equal(switched.skippedNodes.size, 0);
+  assert.deepEqual([...switched.skippedNodes], ["model"]);
   assert.equal(JSON.stringify(topology), before);
 });
 
@@ -193,6 +212,9 @@ test("recording projector allowlists public fields", () => {
   assert.equal(projected.recording.token, undefined);
   assert.equal(projected.rawLog, undefined);
   assert.equal(projected.captureStatus, undefined);
+  assert.deepEqual(projected.events[1].viaNodes, source.events[1].viaNodes);
+  assert.deepEqual(projected.events[1].viaEdgeIds, source.events[1].viaEdgeIds);
+  assert.equal(validate(topology, [projected]), true);
 });
 
 test("recording projector rejects credentials and executable markup", () => {

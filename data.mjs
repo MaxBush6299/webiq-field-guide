@@ -354,51 +354,34 @@ export const scenarios = [
     ],
     [
       event(
-        "receive-constrained",
-        "request",
-        "request",
-        "Receive the constrained request",
-        "A question requiring approved-source evidence",
-        "A request with an explicit source boundary",
-        "The user's question cannot be separated from the policy that governs it."
-      ),
-      event(
         "set-required-scope",
-        "policy",
-        "policy",
-        "Set the required scope",
-        "Question and mandatory scope configuration",
-        "A fail-closed Web IQ request",
-        "The app passes the scope name and keeps failOnMissingScope at its safe default of true.",
-        { edgeId: "request-policy" }
-      ),
-      event(
-        "scope-fails",
-        "web-iq",
-        "tool",
-        "Report the scope failure",
-        "A search request naming a missing or unavailable scope",
-        "A documented error instead of unrestricted results",
-        "A confirmed missing scope or scope-application failure stops this workflow. The application does not strip the scope and retry.",
+        "request",
+        "request",
+        "Request approved-source evidence",
+        "A question requiring approved-source evidence",
+        "A request with a required named scope and failOnMissingScope enabled",
+        "The application sends the question with its mandatory source boundary.",
         {
-          edgeId: "policy-web-iq",
-          skippedNodeIds: ["evidence", "model"],
-          transcript: "Illustrative failure: the requested scope cannot be applied.\n\nSafe behavior: preserve the requirement, report the failure, and do not retry without the scope."
+          skippedNodeIds: ["model"]
         }
       ),
       event(
-        "review-failure",
+        "scope-fails",
         "response",
         "final",
-        "Request a safe next step",
-        "Scope failure and the mandatory policy",
-        "A clarification or administrator handoff",
-        "The application surfaces the policy failure instead of presenting an unsupported answer.",
+        "Stop when the scope is unavailable",
+        "The requested scope cannot be applied",
+        "Report the failure; do not retry without the scope",
+        "Fix the scope or ask an authorized owner to approve a different policy.",
         {
           edgeId: "web-iq-response",
+          viaNodes: ["policy", "web-iq"],
+          viaEdgeIds: ["request-policy", "policy-web-iq"],
+          skippedNodeIds: ["evidence", "model"],
+          transcript: "Illustrative failure: the requested scope cannot be applied.\n\nSafe behavior: preserve the requirement, report the failure, and do not retry without the scope.",
           status: "More evidence needed",
-          recommendation: "Pause the answer, verify that the intended scope exists and has propagated, then rerun the scoped request.",
-          nextAction: "An administrator checks the scope and access, or an authorized owner approves a different source policy. No unrestricted answer is generated."
+          recommendation: "Keep the source requirement; do not answer from unrestricted results.",
+          nextAction: "Verify the scope is available, or ask an authorized owner to approve another source policy."
         }
       )
     ]

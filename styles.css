@@ -240,6 +240,7 @@ figure img { width: 100%; height: auto; }
 .response-panel-header { display: flex; justify-content: space-between; gap: 18px; align-items: start; min-height: 96px; padding: 20px 24px; border-bottom: 1px solid #48606c; background: #172d3a; color: #fff8e9; }
 .response-panel-header .eyebrow { color: #d8ae52; }
 .response-panel-header h2 { max-width: none; margin: 4px 0 0; font: 650 23px/1.2 "Segoe UI", sans-serif; color: #fff8e9; }
+.response-context { margin: 6px 0 0; color: #c9d4d7; font-size: 13px; }
 .response-status { padding: 6px 10px; border: 1px solid #60737d; color: #d8e2e3; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 .response-body { min-height: 500px; max-height: 640px; margin: 0; overflow: auto; padding: 24px; white-space: pre-wrap; overflow-wrap: anywhere; color: #e7ece9; background: #111f28; font: 12px/1.6 Consolas, "Courier New", monospace; }
 .response-highlight { padding: 1px 2px; background: #f3cc61; color: #10212c; border-radius: 2px; box-shadow: 0 0 0 2px #f3cc61; }

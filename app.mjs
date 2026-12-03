@@ -330,7 +330,7 @@ function showcase(scenario) {
   const intro = el("section", "demo-intro");
   intro.append(el("p", "eyebrow", "Demo showcase"),
     el("h1", "", "Four scenarios. One architecture."),
-    el("p", "lead", "Keep the system stable and change the situation. Each walkthrough shows where policy, Web IQ, model generation, evidence, and human authority enter the flow."));
+    el("p", "lead", "Compare each request with its response, including an illustrative safe pause when a required scope is unavailable."));
   const selector = el("nav", "scenario-selector");
   selector.setAttribute("aria-label", "Choose a scenario");
   scenarios.forEach((sample, index) => {
@@ -360,15 +360,19 @@ function showcase(scenario) {
   const responseHeader = el("div", "response-panel-header");
   const responseHeading = el("div");
   responseHeading.append(el("p", "eyebrow", "Web IQ response"),
-    el("h2", "", "Public response body"));
+    el("h2", "", scenario.mode === "recorded" ? "Public response body" : "Illustrative failure"));
+  if (scenario.mode === "recorded") {
+    responseHeading.append(el("p", "response-context", "Retrieved evidence, not a generated answer."));
+  }
   responseHeader.append(responseHeading,
-    el("span", "response-status", "Recorded output"));
+    el("span", "response-status",
+      scenario.mode === "recorded" ? "Recorded output" : "Illustrative output"));
   const responseText = el("pre", "response-body");
   responsePanel.append(responseHeader, responseText);
   const callBody = el("div", "call-body");
   const requestPanel = el("section", "request-panel");
   const requestHeader = el("div", "call-panel-header");
-  requestHeader.append(el("span", "call-method", "POST"),
+  requestHeader.append(el("span", "call-method", scenario.mode === "recorded" ? "POST" : "Illustrative"),
     el("span", "call-endpoint"));
   const requestText = el("pre", "request-body");
   requestPanel.append(requestHeader, requestText);
@@ -412,7 +416,8 @@ function showcase(scenario) {
     schedule();
   });
   waitLabel.append(waitInput, document.createTextNode(" Compress long waits"));
-  controls.append(play, back, next, restart, speedLabel, waitLabel);
+  controls.append(play, back, next, restart, speedLabel);
+  if (scenario.events.some(event => event.kind === "wait")) controls.append(waitLabel);
   const caption = el("p", "step-caption");
   caption.setAttribute("aria-live", "polite");
   caption.setAttribute("aria-atomic", "true");
@@ -464,10 +469,9 @@ function showcase(scenario) {
     const latestRequest = scenario.events.slice(0, cursor + 1)
       .findLast(event => event.requestBody);
     requestText.textContent = latestRequest?.requestBody
-      ?? "Advance to the policy step to reveal the captured request body.";
-    const endpoint = scenario.recording?.integration?.includes("News")
-      ? "/v3/search/news"
-      : "/v3/auto";
+      ?? `Illustrative request\n${scenario.events[0].input}\n${scenario.events[0].output}`;
+    const endpoint = scenario.mode === "illustrative" ? "Named scope required" :
+      scenario.recording?.integration?.includes("News") ? "/v3/search/news" : "/v3/auto";
     callBody.querySelector(".call-endpoint").textContent = endpoint;
     back.disabled = cursor === 0;
     next.disabled = state.final;
@@ -481,7 +485,9 @@ function reachedPreview(scenario, index) {
   const latest = scenario.events.slice(0, index + 1)
     .findLast(event => event.transcript);
   return latest?.transcript
-    ?? "Run the recording to reveal the public Web IQ response body.";
+    ?? (scenario.mode === "recorded"
+      ? "Advance to the response to see the captured evidence."
+      : "Advance to the response to see the illustrative failure.");
 }
 function navigate() {
   // An ordinary document anchor is not a page route.

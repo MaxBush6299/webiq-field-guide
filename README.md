@@ -11,7 +11,7 @@ part of this repository.
 ## GitHub Pages
 
 The site is a static ES-module application and deploys directly from the
-repository root. The workflow at `.github/workflows/pages.yml` runs the model
+repository root. The workflow at `.github/workflows/pages.yml` runs the showcase
 tests and publishes to GitHub Pages on pushes to `main`.
 
 ## Run locally
@@ -19,7 +19,7 @@ tests and publishes to GitHub Pages on pushes to `main`.
 Requirements: Node.js 20+ and Python 3.
 
 ```powershell
-node --test .\tests\model.test.mjs
+node --test
 python -m http.server 4185 --bind 127.0.0.1 --directory .
 ```
 

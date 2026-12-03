@@ -5,7 +5,7 @@ const scenarioFields = [
 
 const eventFields = [
   "id", "nodeId", "kind", "label", "description", "input", "output",
-  "edgeId", "skippedNodeIds", "playbackMs", "recordedAtMs", "requestBody", "notice", "transcript",
+  "edgeId", "viaNodes", "viaEdgeIds", "skippedNodeIds", "playbackMs", "recordedAtMs", "requestBody", "notice", "transcript",
   "highlights",
   "probabilities", "threshold", "status", "recommendation", "nextAction"
 ];
