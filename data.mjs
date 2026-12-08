@@ -331,7 +331,7 @@ function scenario(id, title, summary, question, request, events) {
     events,
     mode: "illustrative",
     captureStatus: "awaiting-approved-recording",
-    provenance: "Illustrative walkthrough with authored events and presentation pacing. No Web IQ or model call is shown as captured. Replace with sanitized approved recordings before external use."
+    provenance: "Illustrative walkthrough with authored events and presentation pacing. No Web IQ or model call is shown as captured."
   };
 }
 
