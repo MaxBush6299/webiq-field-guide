@@ -218,10 +218,6 @@ export const site = {
     {
       label: "Foundry Agent Service web search",
       href: "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/web-search"
-    },
-    {
-      label: "Web design best practices for 2026",
-      href: "https://www.designrush.com/agency/website-design-development/trends/web-design-best-practices"
     }
   ],
   learnTitle: "From a live question to a responsible answer",
